@@ -1,0 +1,23 @@
+<Window x:Class="OnionMark.App.OverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="OnionMark Overlay"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowActivated="False"
+        ShowInTaskbar="False"
+        Focusable="False"
+        Cursor="Cross">
+    <Grid Background="Transparent">
+        <InkCanvas x:Name="DrawingSurface"
+                   Background="#01000000"
+                   EditingMode="None"
+                   IsHitTestVisible="False"
+                   StrokeCollected="DrawingSurface_StrokeCollected"
+                   UseCustomCursor="True"
+                   Cursor="Cross" />
+    </Grid>
+</Window>

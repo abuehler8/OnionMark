@@ -1,0 +1,252 @@
+<Window x:Class="OnionMark.App.ToolbarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="OnionMark"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="True"
+        SizeToContent="WidthAndHeight"
+        Loaded="Window_Loaded">
+    <Window.Resources>
+        <Style x:Key="ToolbarButton" TargetType="{x:Type Button}">
+            <Setter Property="MinWidth" Value="78" />
+            <Setter Property="Height" Value="42" />
+            <Setter Property="Padding" Value="10,3" />
+            <Setter Property="Margin" Value="3,0" />
+            <Setter Property="Foreground" Value="#F5F7FA" />
+            <Setter Property="Background" Value="#303640" />
+            <Setter Property="BorderBrush" Value="#4A5565" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="Chrome"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Chrome" Property="Background" Value="#3E4652" />
+                                <Setter TargetName="Chrome" Property="BorderBrush" Value="#657286" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Chrome" Property="Background" Value="#252B34" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Chrome" Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="IconButton" TargetType="{x:Type Button}" BasedOn="{StaticResource ToolbarButton}">
+            <Setter Property="MinWidth" Value="42" />
+            <Setter Property="Width" Value="42" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="FontFamily" Value="Segoe UI Symbol" />
+            <Setter Property="Padding" Value="0" />
+        </Style>
+
+        <Style x:Key="SwatchButton" TargetType="{x:Type Button}">
+            <Setter Property="Width" Value="24" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="Margin" Value="3,0" />
+            <Setter Property="BorderBrush" Value="#151A20" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="2" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ButtonTitle" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#F5F7FA" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="LineHeight" Value="13" />
+        </Style>
+
+        <Style x:Key="ButtonHotkey" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="9" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="Foreground" Value="#B7C3D0" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="LineHeight" Value="10" />
+            <Setter Property="Margin" Value="0,1,0,0" />
+        </Style>
+    </Window.Resources>
+
+    <Border Background="#F21E232B"
+            BorderBrush="#5D6A7B"
+            BorderThickness="1"
+            CornerRadius="8"
+            Padding="8"
+            SnapsToDevicePixels="True">
+        <StackPanel>
+            <StackPanel Orientation="Horizontal"
+                        VerticalAlignment="Center">
+                <TextBlock Text="OnionMark"
+                           Foreground="#FFFFFF"
+                           FontSize="13"
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center"
+                           Margin="4,0,10,0"
+                           Cursor="SizeAll"
+                           ToolTip="Drag toolbar"
+                           MouseLeftButtonDown="DragHandle_MouseLeftButtonDown" />
+
+                <Rectangle Width="1"
+                           Height="24"
+                           Fill="#465160"
+                           Margin="0,0,7,0" />
+
+                <Button x:Name="PassButton"
+                        AutomationProperties.Name="Pass"
+                        Style="{StaticResource ToolbarButton}"
+                        ToolTip="Let clicks pass to apps underneath (Ctrl+Alt+P)"
+                        Click="PassButton_Click">
+                    <StackPanel>
+                        <TextBlock Text="Pass" Style="{StaticResource ButtonTitle}" />
+                        <TextBlock Text="Ctrl+Alt+P" Style="{StaticResource ButtonHotkey}" />
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="BrushButton"
+                        AutomationProperties.Name="Brush"
+                        Style="{StaticResource ToolbarButton}"
+                        ToolTip="Draw brush strokes over the screen (Ctrl+Alt+B)"
+                        Click="BrushButton_Click">
+                    <StackPanel>
+                        <TextBlock Text="Brush" Style="{StaticResource ButtonTitle}" />
+                        <TextBlock Text="Ctrl+Alt+B" Style="{StaticResource ButtonHotkey}" />
+                    </StackPanel>
+                </Button>
+
+                <Rectangle Width="1"
+                           Height="24"
+                           Fill="#465160"
+                           Margin="7,0" />
+
+                <Button x:Name="UndoButton"
+                        AutomationProperties.Name="Undo"
+                        Content="↶"
+                        Style="{StaticResource IconButton}"
+                        ToolTip="Undo"
+                        Click="UndoButton_Click" />
+
+                <Button x:Name="RedoButton"
+                        AutomationProperties.Name="Redo"
+                        Content="↷"
+                        Style="{StaticResource IconButton}"
+                        ToolTip="Redo"
+                        Click="RedoButton_Click" />
+
+                <Button AutomationProperties.Name="Clear"
+                        Style="{StaticResource ToolbarButton}"
+                        ToolTip="Clear all brush strokes (Ctrl+Alt+C)"
+                        Click="ClearButton_Click">
+                    <StackPanel>
+                        <TextBlock Text="Clear" Style="{StaticResource ButtonTitle}" />
+                        <TextBlock Text="Ctrl+Alt+C" Style="{StaticResource ButtonHotkey}" />
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="InkVisibilityButton"
+                        AutomationProperties.Name="Ink visibility"
+                        Style="{StaticResource ToolbarButton}"
+                        ToolTip="Toggle ink visibility (Ctrl+Alt+I)"
+                        Click="InkVisibilityButton_Click">
+                    <StackPanel>
+                        <TextBlock x:Name="InkVisibilityTitle" Text="Ink ON" Style="{StaticResource ButtonTitle}" />
+                        <TextBlock Text="Ctrl+Alt+I" Style="{StaticResource ButtonHotkey}" />
+                    </StackPanel>
+                </Button>
+
+                <Button Content="Exit"
+                        Style="{StaticResource ToolbarButton}"
+                        ToolTip="Close OnionMark"
+                        Click="ExitButton_Click" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        Margin="0,8,0,0">
+                <Button x:Name="YellowSwatch"
+                        AutomationProperties.Name="Yellow brush color"
+                        Background="#FFFFF176"
+                        Tag="#FFFFF176"
+                        Style="{StaticResource SwatchButton}"
+                        Click="ColorSwatch_Click" />
+                <Button x:Name="OrangeSwatch"
+                        AutomationProperties.Name="Orange brush color"
+                        Background="#FFFF9F43"
+                        Tag="#FFFF9F43"
+                        Style="{StaticResource SwatchButton}"
+                        Click="ColorSwatch_Click" />
+                <Button x:Name="TealSwatch"
+                        AutomationProperties.Name="Teal brush color"
+                        Background="#FF34C3AC"
+                        Tag="#FF34C3AC"
+                        Style="{StaticResource SwatchButton}"
+                        Click="ColorSwatch_Click" />
+                <Button x:Name="PurpleSwatch"
+                        AutomationProperties.Name="Purple brush color"
+                        Background="#FF9138B5"
+                        Tag="#FF9138B5"
+                        Style="{StaticResource SwatchButton}"
+                        Click="ColorSwatch_Click" />
+                <Button x:Name="RedSwatch"
+                        AutomationProperties.Name="Red brush color"
+                        Background="#FFCD4A4A"
+                        Tag="#FFCD4A4A"
+                        Style="{StaticResource SwatchButton}"
+                        Click="ColorSwatch_Click" />
+                <Button x:Name="BlueSwatch"
+                        AutomationProperties.Name="Blue brush color"
+                        Background="#FF1E73D8"
+                        Tag="#FF1E73D8"
+                        Style="{StaticResource SwatchButton}"
+                        Click="ColorSwatch_Click" />
+                <Button x:Name="GreenSwatch"
+                        AutomationProperties.Name="Green brush color"
+                        Background="#FF0D8B55"
+                        Tag="#FF0D8B55"
+                        Style="{StaticResource SwatchButton}"
+                        Click="ColorSwatch_Click" />
+                <Button x:Name="WhiteSwatch"
+                        AutomationProperties.Name="White brush color"
+                        Background="#FFF2F2F2"
+                        Tag="#FFF2F2F2"
+                        Style="{StaticResource SwatchButton}"
+                        Click="ColorSwatch_Click" />
+                <Button x:Name="BlackSwatch"
+                        AutomationProperties.Name="Black brush color"
+                        Background="#FF050505"
+                        Tag="#FF050505"
+                        Style="{StaticResource SwatchButton}"
+                        Click="ColorSwatch_Click" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>
