@@ -4,6 +4,10 @@ OnionMark lets animators draw notes, arcs, poses, and timing ideas directly over
 
 Version 1.0.0 is a lightweight Windows-only overlay inspired by Maya's Blue Pencil.
 
+## Toolbar
+
+![OnionMark toolbar](docs/images/toolbar.png)
+
 ## Features
 
 - Transparent always-on-top drawing overlay.
